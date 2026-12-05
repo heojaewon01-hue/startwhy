@@ -456,6 +456,10 @@
     .trust-item { padding: 0 16px; }
     .result-card { padding: 32px 20px; }
   }
+.progress-wrap{display:none!important}
+  .q-foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+  .q-count{font-size:13px;color:#9aa0a8;letter-spacing:1px}
+  .q-back{background:none;border:none;color:#9aa0a8;font-size:13px;cursor:pointer;padding:4px 0}
 </style>
 </head>
 <body>
@@ -470,12 +474,12 @@
       <div class="brand-dot"></div>
     </div>
     <h1>왜 창업하려고<br><em>하시나요?</em></h1>
-    <p class="subtitle">10가지 질문으로 당신의 창업 유형을 찾아드립니다.<br>솔직하게 답하실수록 더 정확한 결과를 얻을 수 있습니다.</p>
+    <p class="subtitle">5가지 질문으로 당신의 창업 유형을 찾아드립니다.<br>솔직하게 답하실수록 더 정확한 결과를 얻을 수 있습니다.</p>
   </header>
 
   <div class="progress-wrap">
     <div class="progress-label">
-      <span id="progress-text">질문 1 / 10</span>
+      <span id="progress-text">질문 1 / 5</span>
       <span id="progress-pct">0%</span>
     </div>
     <div class="progress-bar">
@@ -525,45 +529,29 @@
 <script>
 const questions = [
   {
-    text: "창업을 처음 떠올린 순간은 언제였나요?",
+    text: "창업을 하려는 가장 큰 이유는 무엇인가요?",
     options: [
-      { key: "A", text: "직장생활이 너무 힘들었을 때" },
-      { key: "B", text: "주변의 불편함을 발견했을 때" },
-      { key: "C", text: "성공한 사람의 이야기를 들었을 때" },
-      { key: "D", text: "문득 시간이 생겼을 때" }
+      { key: "A", text: "내가 발견한 불편함을 풀고 싶어서" },
+      { key: "B", text: "지금 직장생활이 너무 힘들어서" },
+      { key: "C", text: "의미 있고 즐거운 일을 오래 하고 싶어서" },
+      { key: "D", text: "남들이 하는 걸 보니 나도 해 보고 싶어서" }
     ]
   },
   {
-    text: "지금 마음속에 해결하고 싶은 문제가 있나요?",
+    text: "마음속에 해결하고 싶은 문제가 있나요?",
     options: [
-      { key: "A", text: "아주 구체적으로 있다" },
+      { key: "A", text: "구체적으로 있고, 그 문제를 겪는 사람도 여럿 봤다" },
       { key: "B", text: "어렴풋이 있다" },
       { key: "C", text: "아직 찾는 중이다" }
     ]
   },
   {
-    text: "해결하고 싶다는 생각을 얼마나 오래 해왔나요?",
+    text: "사람들이 나에게 자주 도움을 청하는 건 무엇인가요?",
     options: [
-      { key: "A", text: "1년 이상 꾸준히" },
-      { key: "B", text: "몇 달 됐다" },
-      { key: "C", text: "최근에 갑자기 생겼다" }
-    ]
-  },
-  {
-    text: "내가 가진 가장 소중한 자산은 무엇이라 생각하시나요?",
-    options: [
-      { key: "A", text: "오랜 현장 경험과 전문 지식" },
-      { key: "B", text: "생활 속에서 발견한 아이디어" },
-      { key: "C", text: "넘치는 시간과 열정" },
-      { key: "D", text: "든든한 인맥과 자본" }
-    ]
-  },
-  {
-    text: "내가 해결하려는 문제를 겪는 사람을 주변에서 본 적 있나요?",
-    options: [
-      { key: "A", text: "여러 명 직접 봤다" },
-      { key: "B", text: "한두 명 본 것 같다" },
-      { key: "C", text: "나만 그런 것 같다" }
+      { key: "A", text: "내 분야의 일과 기술" },
+      { key: "B", text: "살림·생활 노하우" },
+      { key: "C", text: "아직 딱히 없다" },
+      { key: "D", text: "사람 소개나 돈 문제" }
     ]
   },
   {
@@ -575,81 +563,30 @@ const questions = [
     ]
   },
   {
-    text: "주변 사람들이 나에게 가장 많이 물어보는 것은?",
+    text: "실패하더라도 가족이 함께 버텨 줄까요?",
     options: [
-      { key: "A", text: "내 분야의 전문적인 것" },
-      { key: "B", text: "살림·육아·생활의 노하우" },
-      { key: "C", text: "아직 그런 경험이 없다" }
-    ]
-  },
-  {
-    text: "아이디어를 가족이나 친구에게 말해본 적 있나요?",
-    options: [
-      { key: "A", text: "말했고 공감을 받았다" },
-      { key: "B", text: "말했지만 반응이 별로였다" },
+      { key: "A", text: "그렇다, 이미 이야기했다" },
+      { key: "B", text: "말했지만 걱정이 크다" },
       { key: "C", text: "아직 말하지 못했다" }
-    ]
-  },
-  {
-    text: "창업의 가장 큰 목적은 무엇인가요?",
-    options: [
-      { key: "A", text: "내가 발견한 문제를 풀고 싶어서" },
-      { key: "B", text: "경제적으로 자유로워지고 싶어서" },
-      { key: "C", text: "지금 직장에서 벗어나고 싶어서" },
-      { key: "D", text: "의미 있고 즐거운 일을 하고 싶어서" }
-    ]
-  },
-  {
-    text: "실패해도 이 길을 선택한 것을 후회하지 않을 자신이 있나요?",
-    options: [
-      { key: "A", text: "그렇다, 도전 자체가 의미 있다" },
-      { key: "B", text: "잘 모르겠다" },
-      { key: "C", text: "솔직히 두렵다" }
     ]
   }
 ];
 
+// 질문별 점수표 (6가지 유형). 원래 10문항의 판정 의도를 5문항에 옮김
+const weights = [
+  { A:{pain:3}, B:{new:3}, C:{hobby:3}, D:{seed:2, first:1} },
+  { A:{pain:3, exp:1}, B:{new:1, seed:1, exp:1}, C:{seed:3, first:1} },
+  { A:{exp:3, hobby:1}, B:{exp:2, pain:1}, C:{first:2, seed:1}, D:{hobby:1} },
+  { A:{hobby:2}, B:{}, C:{first:2, new:1} },
+  { A:{hobby:1, pain:1}, B:{new:1}, C:{first:2} }
+];
+
 function calcType(ans) {
-  // 점수 기반 분류
-  let scores = { pain: 0, exp: 0, hobby: 0, new: 0, seed: 0, first: 0 };
-
-  // 고통발견형
-  if (ans[0]==="B") scores.pain += 3;
-  if (ans[1]==="A") scores.pain += 3;
-  if (ans[4]==="A") scores.pain += 2;
-  if (ans[8]==="A") scores.pain += 2;
-  if (ans[2]==="A" || ans[2]==="B") scores.pain += 1;
-
-  // 경험자산형
-  if (ans[3]==="A" || ans[3]==="B") scores.exp += 3;
-  if (ans[6]==="A" || ans[6]==="B") scores.exp += 3;
-  if (ans[2]==="A") scores.exp += 2;
-  if (ans[4]==="A" || ans[4]==="B") scores.exp += 1;
-
-  // 소일거리형
-  if (ans[8]==="D") scores.hobby += 3;
-  if (ans[5]==="A") scores.hobby += 2;
-  if (ans[9]==="A") scores.hobby += 2;
-  if (ans[3]==="A") scores.hobby += 1;
-
-  // 새출발형
-  if (ans[0]==="A") scores.new += 3;
-  if (ans[8]==="C") scores.new += 3;
-  if (ans[1]==="B" || ans[1]==="C") scores.new += 1;
-
-  // 씨앗여정형
-  if (ans[0]==="C" || ans[0]==="D") scores.seed += 2;
-  if (ans[1]==="C") scores.seed += 3;
-  if (ans[2]==="C") scores.seed += 2;
-  if (ans[4]==="C") scores.seed += 1;
-
-  // 설레는첫걸음
-  if (ans[2]==="C") scores.first += 2;
-  if (ans[5]==="C") scores.first += 2;
-  if (ans[9]==="C") scores.first += 2;
-  if (ans[7]==="C") scores.first += 1;
-
-  // 가장 높은 점수 유형 반환
+  const scores = { pain: 0, exp: 0, hobby: 0, new: 0, seed: 0, first: 0 };
+  ans.forEach((k, i) => {
+    const w = (weights[i] || {})[k] || {};
+    for (const t in w) scores[t] += w[t];
+  });
   return Object.entries(scores).sort((a,b) => b[1]-a[1])[0][0];
 }
 
@@ -701,7 +638,6 @@ function buildQuestions() {
     card.className = 'question-card' + (i === 0 ? ' active' : '');
     card.id = 'q' + i;
     card.innerHTML = `
-      <div class="q-number">질문 ${i+1} / ${questions.length}</div>
       <div class="q-text">${q.text}</div>
       <div class="options">
         ${q.options.map(o => `
@@ -711,11 +647,9 @@ function buildQuestions() {
           </button>
         `).join('')}
       </div>
-      <div class="btn-wrap">
-        ${i > 0 ? `<button class="btn btn-prev" onclick="prevQ(${i})">← 이전</button>` : ''}
-        <button class="btn btn-next" id="next-${i}" onclick="nextQ(${i})" disabled>
-          ${i < questions.length - 1 ? '다음 →' : '결과 보기 →'}
-        </button>
+      <div class="q-foot">
+        ${i > 0 ? `<button class="q-back" onclick="prevQ(${i})">← 이전</button>` : '<span></span>'}
+        <span class="q-count">${i+1} / ${questions.length}</span>
       </div>
     `;
     container.appendChild(card);
@@ -728,12 +662,13 @@ function selectOption(qIdx, key, el) {
   card.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
   el.classList.add('selected');
   answers[qIdx] = key;
-  document.getElementById('next-' + qIdx).disabled = false;
+  setTimeout(() => nextQ(qIdx), 250);
 }
 
 function nextQ(curr) {
   if (!answers[curr]) return;
   const card = document.getElementById('q' + curr);
+  if (!card.classList.contains('visible')) return;
   card.classList.remove('visible');
   setTimeout(() => {
     card.classList.remove('active');
@@ -788,7 +723,7 @@ function restart() {
   answers = [];
   document.getElementById('result').style.display = 'none';
   document.getElementById('questions').style.display = 'block';
-  document.querySelector('.progress-wrap').style.display = 'block';
+  
   document.getElementById('trust-section').style.display = 'block';
 
   document.querySelectorAll('.question-card').forEach((c, i) => {
@@ -802,7 +737,7 @@ function restart() {
   first.classList.add('active');
   setTimeout(() => first.classList.add('visible'), 50);
   document.getElementById('progress-fill').style.width = '0%';
-  document.getElementById('progress-text').textContent = '질문 1 / 10';
+  document.getElementById('progress-text').textContent = '질문 1 / 5';
   document.getElementById('progress-pct').textContent = '0%';
 }
 
